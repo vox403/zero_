@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="2090년, 우리는 아직 죽지 않았다. 제로의 태블릿에 남겨진 기록.">
+  <title>제로의 기록</title>
+  <link rel="icon" type="image/png" href="./assets/archive.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./assets/tablet.webp">
+  <script defer src="./records.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-scene="landing">
+  <div class="atmosphere" aria-hidden="true"><div class="grain"></div><div class="scanlines"></div></div>
+  <header class="sound-control">
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 끄기"><span class="sound-image"><img src="./assets/sound.webp" alt="" width="32" height="32"><span class="sound-slash" aria-hidden="true"></span></span></button>
+  </header>
+  <main>
+    <section class="scene landing-scene" id="landing" aria-label="시작 화면">
+      <button type="button" class="start-button" id="start-button">START</button>
+    </section>
+    <section class="scene intro-scene" id="intro" aria-label="프롤로그" hidden>
+      <p class="intro-text" id="intro-line"><span id="intro-typed" aria-hidden="true"></span><span class="cursor" aria-hidden="true">_</span><span class="sr-only">「 2090년, 우리는 아직 죽지 않았다. 」</span></p>
+      <button class="quiet-button skip-button" id="skip-intro" type="button">건너뛰기</button>
+    </section>
+    <section class="scene discovery-scene" id="discovery" aria-label="태블릿 발견" hidden>
+      <div class="discovery-visual">
+        <div class="device-stage" id="device-stage"><div class="tablet"><div class="tablet-surface"></div><div class="tablet-screen"></div><img class="tablet-image" src="./assets/tablet.webp" alt="불이 꺼진 태블릿" width="450" height="584"></div></div>
+      </div>
+      <div class="dialogue-box">
+        <p id="discovery-line" class="discovery-line" tabindex="-1"><span id="discovery-typed"></span><span class="cursor" aria-hidden="true">_</span></p>
+        <div class="choices" id="choices" hidden>
+          <button class="choice-button" id="inspect-button" type="button"><span class="choice-number">1.</span><span>궁금한데… 내용을 보자.</span></button>
+          <button class="choice-button" id="leave-button" type="button"><span class="choice-number">2.</span><span>남의 건 보는 게 아니지. 보지 말자.</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="scene desktop-scene" id="desktop" aria-label="태블릿 화면" hidden>
+      <button id="archive-button" class="archive-app" type="button" aria-label="기록 열기"><img src="./assets/archive.png" alt="" width="76" height="76"><span>기록</span></button>
+      <button class="quiet-button shutdown-button" id="shutdown-button" type="button">처음으로</button>
+    </section>
+  </main>
+  <div id="blackout" class="blackout" aria-hidden="true"></div>
+  <div id="boot-flare" class="boot-flare" aria-hidden="true"></div>
+  <div id="interference" class="interference" aria-hidden="true"></div>
+  <p id="sound-notice" class="sound-notice" role="status" hidden>위의 음표를 누르면 소리를 재생할 수 있습니다.</p>
+  <dialog id="records-dialog" class="record-window" aria-labelledby="records-title">
+    <div class="window-bar"><h2 id="records-title">기록</h2><div class="window-tools"><button type="button" class="window-sound" id="window-sound" aria-label="소리 끄기" aria-pressed="false" title="소리 끄기"><span class="sound-image"><img src="./assets/sound.webp" alt="" width="25" height="25"><span class="sound-slash" aria-hidden="true"></span></span></button><button type="button" class="window-close" data-close="records-dialog" aria-label="기록 닫기">×</button></div></div>
+    <div class="search-area"><form class="search-form" id="search-form" autocomplete="off"><label class="sr-only" for="name-search">이름 검색</label><input id="name-search" name="name" type="search" placeholder="이름을 입력하세요." maxlength="50" enterkeyhint="search" spellcheck="false"><button type="submit" class="search-submit">검색</button></form><div class="name-list" id="name-list" aria-label="일치하는 이름" hidden></div></div>
+    <article class="record-reader" id="record-reader" tabindex="0" aria-label="인물 기록">
+      <div id="empty-reader" class="empty-reader" aria-hidden="true"></div>
+      <div id="record-content" class="record-content" hidden><h3 id="record-name" tabindex="-1"></h3><div id="record-body" class="record-body"></div></div>
+    </article>
+    <p id="search-status" class="sr-only" role="status"></p>
+  </dialog>
+  <dialog id="error-dialog" class="error-window" aria-labelledby="error-title"><div class="window-bar"><span>오류</span><button type="button" class="window-close" data-close="error-dialog" aria-label="오류창 닫기">×</button></div><div class="error-content"><h2 id="error-title">기록을 찾을 수 없습니다.</h2><p id="error-query"></p><button class="retry-button" data-close="error-dialog" type="button">다시 검색하기</button></div></dialog>
+  <noscript><div class="noscript-message">오류가 발생하면 문의해 주세요.</div></noscript>
+</body>
+</html>
