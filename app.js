@@ -5,6 +5,7 @@ const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const isCurrent = (token) => token === state.token;
 const normalize = (text) => text.normalize('NFKC').replace(/\s+/gu, '').toLocaleLowerCase('ko');
 const normalizedNames = new Map(names.map((name) => [normalize(name), name]));
+const orderedNames = [...names].sort(new Intl.Collator('ko-KR').compare);
 
 class TerminalAudio {
   constructor() {
@@ -307,8 +308,8 @@ function getRecordParagraphs(name) {
 
 function getMatches(query) {
   const key = normalize(query);
-  if (!key) return [...names];
-  const filtered = names.filter((name) => normalize(name).includes(key));
+  if (!key) return [...orderedNames];
+  const filtered = orderedNames.filter((name) => normalize(name).includes(key));
   const exact = normalizedNames.get(key);
   return exact ? [exact, ...filtered.filter((name) => name !== exact)] : filtered;
 }
